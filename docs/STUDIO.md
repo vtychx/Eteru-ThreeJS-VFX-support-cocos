@@ -205,7 +205,7 @@ The menu follows the active workspace. An arrow opens settings, a download icon 
 | --- | --- |
 | **All workspaces** | **Animated GIF** captures a full take or a marked range. **PNG still** saves the current frame. Both use the selected camera and omit editor controls. |
 | **Combat** | **Copy attack link** keeps the recipe, seed, style and mist controls. |
-| **VFX** | **Three.js module** runs the effect in 3D. **Engine shaders** packages an RGBA atlas and shaders for Bevy, Godot 4, Unity URP or Unreal Engine. |
+| **VFX** | **Three.js module** runs the effect in 3D. **Engine shaders** packages an RGBA atlas and players for Bevy, Godot 4, Unity URP, Unreal Engine or Cocos2d-JS 3.16. |
 | **VFX** | **WebM recording** saves a full cycle in supported browsers. **Transparent PNG** isolates the effect. **Sprite sheet** saves 16 frames in a 4 × 4 grid. |
 | **VFX** | **JSON project** preserves editable settings. **Full generator ZIP** includes the editor and source. **JS** (`J`) exports a searchable preset list. |
 | **Scenes** | **Document JSON** preserves the choreography and the Mist switch. Reopen it with **VFX → Export → Load JSON project**. |
@@ -259,6 +259,33 @@ Copy the files from the extracted ZIP into the new project.
 Run `cargo run` and press **Space** to replay. Keep the `.wesl` extension for shader imports. The package also offers **Bevy 0.18 · WGSL (legacy)** with its own `Bevy/README.md`. Reopen `project.json` in the studio to edit and bake the effect again.
 
 </details>
+
+## Use in Cocos2d-JS 3.16
+
+Choose **VFX → Export → Engine shaders → Cocos2d-JS 3.16 · SpriteFrame**. The package targets the classic Cocos2d-JS 3.x runtime (`cc.*`), not Cocos Creator. It plays the exported atlas with `cc.SpriteFrame` and a small `cc.Node` driver, so it also works with WebGL 1 and the Canvas renderer.
+
+| ZIP file | Project path |
+| --- | --- |
+| `atlas.png` | `res/atlas.png` |
+| `Cocos/effect.plist` | `res/Cocos/effect.plist` |
+| `Cocos/EteruFlipbook.js` | `src/EteruFlipbook.js` |
+
+Add `"src/EteruFlipbook.js"` to `jsList` in `project.json` before your scene script. Then load and add one node:
+
+```js
+cc.game.onStart = function () {
+    var scene = new cc.Scene();
+    cc.director.runScene(scene);
+    cc.EteruFlipbook.load({}, function (error, fx) {
+        if (error) { cc.log(error); return; }
+        fx.setPosition(cc.winSize.width / 2, cc.winSize.height / 2);
+        scene.addChild(fx, 10);
+    });
+};
+cc.game.run();
+```
+
+The defaults use the `res/` prefix from the Cocos2d-JS 3.16 native and generic web templates, where `cc.loader.resPath` stays empty. If your project sets a resource root, pass `plist` and `atlas` options relative to it instead. Native iOS, Android and desktop builds use the same JavaScript driver; include the files in the packaged `res/` directory. The driver accepts both the web `cc.spriteFrameCache` aliases and the JSB `cc.SpriteFrameCache` method names. If you preload with `cc.LoaderScene.preload`, add `"res/atlas.png"` and `"res/Cocos/effect.plist"` to `g_resources`, call `cc.spriteFrameCache.addSpriteFrames("res/Cocos/effect.plist", "res/atlas.png")`, then use `new cc.EteruFlipbook()`. The node exposes `play()`, `pause()`, `restart()`, `seek(seconds)`, `setSpeed(scale)` and `setLoop(boolean)`. The plist names only the inner pixels of each tile, excluding the extruded gutter. This SpriteFrame path steps frames; use a shader target if you need temporal frame interpolation.
 
 ## Build and extend
 

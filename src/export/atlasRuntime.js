@@ -81,7 +81,6 @@ async function renderFrames(stage,spec,{width,height,alpha,progress,signal},onFr
 // One implementation for synchronous module clients and the editor's
 // optional encoder bundle. Keep the public functions' signatures intact.
 export function atlasEncoder({ports,createGif,atelierBevyFiles}){
-  const {bevy}=ports
   function portFiles(s,spec,png,target='all',source='WebGL 2',doc=null){
     const legacy=target==='bevy018'
     const engine=legacy?'bevy':target
@@ -105,10 +104,11 @@ export function atlasEncoder({ports,createGif,atelierBevyFiles}){
       {name:'README.md',data:`# Eteru-ThreeJS-VFX · SunneV · ${titleLabel}
 
 The atlas contains ${spec.frames} RGBA tiles for ${spec.duration.toFixed(3)} seconds. Source renderer is ${source}.
-Open the README in each target directory. The supplied unlit shaders play
-baked views on a UV-mapped plane. Orient the plane to the game camera.
+Open the README in each target directory. The supplied shaders and SpriteFrame
+drivers play baked views on a UV-mapped plane or a Cocos2d-JS node. Orient the
+view to the game camera.
 The camera path, geometry, material, wind and lighting were baked at export.
-These playback shaders do not reproduce the original 3D simulation.
+These playback files do not reproduce the original 3D simulation.
 
 Keep the PNG in sRGB with straight alpha, clamp addressing, bilinear filtering,
 no mipmaps and no import scaling. The grid runs from the top left across each row.
@@ -117,7 +117,7 @@ timeline and project.json (or document.vfx.json for Creative compositions) for t
 
 Shader templates and playback code by SunneV, SPDX-License-Identifier Apache-2.0.
 `},
-      ...chosen.flatMap(key=>key==='bevy'?bevy(spec,legacy):ports[key](spec)),
+      ...chosen.flatMap(key=>key==='bevy'?ports.bevy(spec,legacy):ports[key](spec,{doc,settings:s})),
       ...extraAtelier
     ]
   }

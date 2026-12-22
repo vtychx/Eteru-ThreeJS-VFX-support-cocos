@@ -260,8 +260,10 @@ test('baked exports use the editor atlas layout and port files',async()=>{
 
   const legacy=readZip((await api.exportDoc(4767,'bevy-018',opts)).files[0].data)
   assert.ok(legacy.has('Bevy/effect.wgsl')&&text(legacy.get('Bevy/effect.wgsl')).includes('#import bevy_pbr::forward_io::VertexOutput'))
+  const cocos=readZip((await api.exportDoc(4767,'cocos',opts)).files[0].data)
+  assert.ok(cocos.has('Cocos/EteruFlipbook.js')&&cocos.has('Cocos/effect.plist')&&cocos.has('atlas.png'))
   const all=readZip((await api.exportDoc(4767,'all-engines',opts)).files[0].data)
-  for(const name of ['Bevy/effect.wesl','Godot/effect.gdshader','Unity/effect.shader','Unreal/effect.hlsl'])assert.ok(all.has(name),name)
+  for(const name of ['Bevy/effect.wesl','Godot/effect.gdshader','Unity/effect.shader','Unreal/effect.hlsl','Cocos/EteruFlipbook.js','Cocos/effect.plist'])assert.ok(all.has(name),name)
 
   const still=await api.exportDoc(4767,'png-alpha',{frames:fakeFrames,size:256})
   assert.deepEqual(api.pngSize(still.files[0].data),{width:256,height:256})

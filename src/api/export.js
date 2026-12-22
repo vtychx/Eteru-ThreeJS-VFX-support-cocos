@@ -12,7 +12,7 @@ export {stateOf} from './state.js'
 // injected renderer, opts.frames({doc, settings, times, width, height,
 // transparent, look}) -> [{width, height, data: RGBA8}], so the same code runs
 // with WebGL in the browser and with the headless renderer of mcp/ in Node.
-const ports={bevy:'bevy','bevy-018':'bevy018',godot:'godot',unity:'unity',unreal:'unreal','all-engines':'all'}
+const ports={bevy:'bevy','bevy-018':'bevy018',godot:'godot',unity:'unity',unreal:'unreal',cocos:'cocos','all-engines':'all'}
 export const targets={
   'threejs-module':{file:'.mjs',baked:false,summary:'Three.js ES module with the live 3D effect: createEffect(), scene.add(fx.group), fx.update(seconds). Three.js r187 is a peer import.',options:['settings','template']},
   'json-project':{file:'.json',baked:false,summary:'Editor project (format eteru-threejs-vfx-v1 or eteru-vfx/1 composition). Open it in the editor with Load JSON project.',options:['settings']},
@@ -23,7 +23,8 @@ export const targets={
   godot:{engine:'Godot',version:'4.x',language:'Godot shading language',file:'.zip',baked:true,summary:'Flipbook atlas + spatial shader effect.gdshader and play.gd.',options:['size','columns','interpolate','loop','range','view','settings']},
   unity:{engine:'Unity',version:'URP',language:'ShaderLab / HLSL',file:'.zip',baked:true,summary:'Flipbook atlas + URP unlit shader and EteruVfxPlayer.cs.',options:['size','columns','interpolate','loop','range','view','settings']},
   unreal:{engine:'Unreal Engine',version:'5',language:'HLSL Custom expression',file:'.zip',baked:true,summary:'Flipbook atlas + Custom node HLSL.',options:['size','columns','interpolate','loop','range','view','settings']},
-  'all-engines':{engine:'Bevy 0.20, Godot 4, Unity URP, Unreal 5',file:'.zip',baked:true,summary:'One atlas with the shaders of all four engines.',options:['size','columns','interpolate','loop','range','view','settings']},
+  cocos:{engine:'Cocos2d-JS',version:'3.16',language:'JavaScript · SpriteFrame',file:'.zip',baked:true,summary:'Flipbook atlas + SpriteFrame XML plist and cc.Node driver.',options:['size','columns','loop','range','view','settings']},
+  'all-engines':{engine:'Bevy 0.20, Godot 4, Unity URP, Unreal 5, Cocos2d-JS 3.16',file:'.zip',baked:true,summary:'One atlas with the shaders and SpriteFrame player of all five engines.',options:['size','columns','interpolate','loop','range','view','settings']},
   png:{file:'.png',baked:true,summary:'Still frame with background, 1920 × 1080 by default.',options:['time','width','height','settings']},
   'png-alpha':{file:'.png',baked:true,summary:'Still frame of the effect only with alpha, 1536 × 1536.',options:['time','size','settings']},
   spritesheet:{file:'.png',baked:true,summary:'16 transparent frames over the full take, 4 × 4 tiles of 512 px.',options:['settings']},
@@ -34,7 +35,7 @@ export const engineOptions={
   contact:{type:'number',description:'Bevy 0.20 only. Pin the contact frame in seconds within the capture range.'},
   size:{enum:[128,192,256,320,384,512],default:384,description:'Tile size in px; size × columns ≤ 4096.'},
   columns:{enum:[4,6,8,12,16],default:8,description:'Grid is columns × columns frames.'},
-  interpolate:{type:'boolean',description:'Blend neighbouring frames. Default true except the toon look.'},
+  interpolate:{type:'boolean',description:'Blend neighbouring frames in shader targets. Default true except the toon look. The Cocos SpriteFrame driver always steps frames.'},
   loop:{type:'boolean',description:'Seamless repeat. Default: the preset loops or a range is set.'},
   range:{type:'array',description:'[a, b] part of the take, fractions 0..1.'},
   view:{enum:['normal','current'],description:'normal = fixed viewpoint (default for engines), current = the cinematic camera.'}

@@ -366,7 +366,7 @@ test('End-to-end exporters convert Creative compositions to Atelier Bevy RON/Rus
     await rm(tmpDir, {recursive: true, force: true})
   }
 
-  // 5. All baked engine shader targets (`bevy`, `bevy-018`, `godot`, `unity`, `unreal`, `all-engines`)
+  // 5. All baked engine targets (`bevy`, `bevy-018`, `godot`, `unity`, `unreal`, `cocos`, `all-engines`)
   const bakeOpts = {frames: fakeFrames, size: 128, columns: 4}
   const bevyZip = readZip((await api.exportDoc(doc, 'bevy', bakeOpts)).files[0].data)
   assert.ok(bevyZip.has('Bevy/effect.wesl'))
@@ -374,10 +374,11 @@ test('End-to-end exporters convert Creative compositions to Atelier Bevy RON/Rus
   assert.ok(bevyZip.has('document.vfx.json'))
 
   const allZip = readZip((await api.exportDoc(doc, 'all-engines', bakeOpts)).files[0].data)
-  for (const f of ['Bevy/effect.wesl', 'Godot/effect.gdshader', 'Unity/effect.shader', 'Unreal/effect.hlsl', 'AtelierBevy/effect_stack.ron']) {
+  for (const f of ['Bevy/effect.wesl', 'Godot/effect.gdshader', 'Unity/effect.shader', 'Unreal/effect.hlsl', 'Cocos/effect.plist', 'Cocos/EteruFlipbook.js', 'AtelierBevy/effect_stack.ron']) {
     assert.ok(allZip.has(f), `all-engines has ${f}`)
   }
   assert.ok(readZip((await api.exportDoc(doc, 'bevy-018', bakeOpts)).files[0].data).has('Bevy/effect.wgsl'))
+  assert.ok(readZip((await api.exportDoc(doc, 'cocos', bakeOpts)).files[0].data).has('Cocos/EteruFlipbook.js'))
 
   // 6. Media targets (`png`, `png-alpha`, `spritesheet`, `gif`)
   const png = await api.exportDoc(doc, 'png', {frames: fakeFrames, width: 320, height: 180})

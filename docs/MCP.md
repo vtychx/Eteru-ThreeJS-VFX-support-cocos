@@ -118,10 +118,11 @@ References: `4767`, `"#4767"` or `"fx:4767"` for a published preset, `"key:curre
 | `godot` | Atlas + Godot 4 spatial shader and `play.gd`. |
 | `unity` | Atlas + Unity URP unlit shader and `EteruVfxPlayer.cs`. |
 | `unreal` | Atlas + HLSL for a Custom expression. |
-| `all-engines` | One atlas with the files of all four engines. |
+| `cocos` | Atlas + Cocos2d-JS 3.16 SpriteFrame plist and `EteruFlipbook.js` node driver. |
+| `all-engines` | One atlas with the files of all five engines. |
 | `png`, `png-alpha`, `spritesheet`, `gif` | Still frame, transparent still, 4 × 4 sprite sheet, animated GIF. |
 
-The Bevy, Godot, Unity and Unreal flipbook targets bake an atlas (RGBA, straight alpha, sRGB, 2-pixel gutters) with the same layout and shader files as **Export → Engine shaders** in the editor. The defaults are 8 × 8 frames of 384 px from a fixed viewpoint. Set `options` such as `{"size": 256, "columns": 8, "loop": true}`, and `settings` such as `{"style": "toon", "mood": "none"}` to change the look before baking. WebM recording needs the browser editor.
+The Bevy, Godot, Unity, Unreal and Cocos2d-JS flipbook targets bake an atlas (RGBA, straight alpha, sRGB, 2-pixel gutters) with the same layout and playback code as **Export → Engine shaders** in the editor. The defaults are 8 × 8 frames of 384 px from a fixed viewpoint. Set `options` such as `{"size": 256, "columns": 8, "loop": true}`, and `settings` such as `{"style": "toon", "mood": "none"}` to change the look before baking. Cocos2d-JS 3.16 uses `Cocos/effect.plist` and `Cocos/EteruFlipbook.js` (`cc.SpriteFrame`); its driver steps frames rather than interpolating. WebM recording needs the browser editor.
 
 ### Integrating an Atelier particle export
 

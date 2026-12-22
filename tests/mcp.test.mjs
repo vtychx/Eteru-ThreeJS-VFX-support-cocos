@@ -122,6 +122,8 @@ test('MCP server over stdio: tools from search to threejs-module export',{timeou
     assert.equal((await parse).error.code,-32700)
     const engines=await server.call('vfx_engines',{})
     assert.ok(engines.structuredContent.targets.bevy.language==='WESL'&&engines.structuredContent.targets['bevy-018'].version==='0.18')
+    assert.equal(engines.structuredContent.targets.cocos.engine,'Cocos2d-JS')
+    assert.equal(engines.structuredContent.targets.cocos.version,'3.16')
     assert.equal(await server.stop(),0)
   }finally{
     await server.stop()
@@ -205,11 +207,11 @@ test('browser: preview and engine exports match the editor',{skip:!browser&&'set
       assert.ok(max<=1,'atlas pixels match the editor ('+differ+' bytes differ, max '+max+')')
     }finally{await renderer.close()}
 
-    for(const target of ['bevy-018','godot','unity','unreal','all-engines']){
+    for(const target of ['bevy-018','godot','unity','unreal','cocos','all-engines']){
       const out=await timed(target,()=>server.call('vfx_export',{ref:4773,target,options:{size:128,columns:4}}))
       assert.equal(out.isError,false,out.content[0].text)
       const zip=readZip(new Uint8Array(await readFile(out.structuredContent.files.find(f=>f.path.endsWith('.zip')).path)))
-      const shader={'bevy-018':'Bevy/effect.wgsl',godot:'Godot/effect.gdshader',unity:'Unity/effect.shader',unreal:'Unreal/effect.hlsl','all-engines':'Unreal/effect.hlsl'}[target]
+      const shader={'bevy-018':'Bevy/effect.wgsl',godot:'Godot/effect.gdshader',unity:'Unity/effect.shader',unreal:'Unreal/effect.hlsl',cocos:'Cocos/effect.plist','all-engines':'Unreal/effect.hlsl'}[target]
       assert.ok(zip.has(shader)&&zip.has('atlas.png')&&zip.has('effect.json'),target)
       assert.deepEqual(api.pngSize(zip.get('atlas.png')),{width:512,height:512})
     }

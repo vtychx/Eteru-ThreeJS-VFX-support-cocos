@@ -35,7 +35,7 @@ function form(t,loadEncoder){
 
 test('atlas module keeps the synchronous public surface and engine order',()=>{
   assert.deepEqual(Object.keys(atlas),['gifSpec','layout','makeGif','makePort','pinContact','portFiles','ports','timeForFrame','writeTile'])
-  assert.deepEqual(Object.keys(atlas.ports),['unity','unreal','bevy','godot'])
+  assert.deepEqual(Object.keys(atlas.ports),['unity','unreal','bevy','godot','cocos'])
   assert.equal(atlas.ports,tools.ports)
   const state=defaultState(2),spec=atlas.layout(state),png=new Uint8Array([0,31,255])
   const encoder=atlasEncoder(tools)

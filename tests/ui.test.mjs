@@ -305,6 +305,7 @@ test('editor, collections and real Three scene stay in sync',async()=>{
   assert.equal(engines.querySelector('option[selected]').value,'all')
   assert.match(engines.querySelector('[value="bevy"]').textContent,/0\.20.*WESL/)
   assert.match(engines.querySelector('[value="bevy018"]').textContent,/0\.18.*WGSL/)
+  assert.match(engines.querySelector('[value="cocos"]').textContent,/Cocos2d-JS 3\.16.*SpriteFrame/)
   run('close')
   run('export');run('save:gif');get('[data-output="fps"]');run('close')
   run('jsIndex');assert.match(get('[data-js="source"]').value,/SunneV/);run('close')

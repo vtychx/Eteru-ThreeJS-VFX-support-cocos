@@ -71,7 +71,7 @@ test('Bevy shader syntax, Rust asset path and setup instructions match each expo
   const all=filesFor('all')
   const current=filesFor('bevy')
   const legacy=filesFor('bevy018')
-  assert.deepEqual(JSON.parse(all['effect.json']).targets.sort(),['bevy','godot','unity','unreal'])
+  assert.deepEqual(JSON.parse(all['effect.json']).targets.sort(),['bevy','cocos','godot','unity','unreal'])
   for(const [files,ext,version] of [[all,'wesl','0.20'],[current,'wesl','0.20'],[legacy,'wgsl','0.18']]){
     const path='Bevy/effect.'+ext
     const names=Object.keys(files).filter(name=>name.startsWith('Bevy/'))

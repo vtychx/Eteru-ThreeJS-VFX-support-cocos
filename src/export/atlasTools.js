@@ -2,7 +2,8 @@ import {unity} from './ports/unity.js'
 import {unreal} from './ports/unreal.js'
 import {godot} from './ports/godot.js'
 import {bevy} from './ports/bevy.js'
+import {cocos} from './ports/cocos.js'
 
 export {atelierBevyFiles} from './ports/atelierBevy.js'
 export {createGif} from './gif.js'
-export const ports={unity,unreal,bevy,godot}
+export const ports={unity,unreal,bevy,godot,cocos}
