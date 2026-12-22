@@ -351,9 +351,85 @@ adjacent frames. Use a shader target when temporal frame interpolation is needed
   top-left tile. A view of the effect, its camera, lighting, wind and geometry
   were baked into this 2D image. It does not recreate the original 3D simulation.
 `
+  const readmeZh=`# Eteru-ThreeJS-VFX ${title} · Cocos2d-JS 3.16 中文说明
+
+本包用于经典 Cocos2d-JS 3.x 的 JavaScript 运行时（\`cc.*\`）。它使用
+SpriteFrames 和一个小型 \`cc.Node\` 驱动，不需要自定义 shader；适用
+native（iOS、Android、桌面 JSB）以及 WebGL / Canvas 构建。
+
+本目标不是 Cocos Creator，也不使用 \`cc.assetManager\` 或 \`.effect\` 文件。
+
+## 安装
+
+1. 将 ZIP 根目录的 \`atlas.png\` 放到 \`res/atlas.png\`。
+2. 将 \`Cocos/effect.plist\` 放到 \`res/Cocos/effect.plist\`。
+3. 将 \`Cocos/EteruFlipbook.js\` 放到 \`src/EteruFlipbook.js\`，并在
+   \`project.json\` 的 \`jsList\` 中加入 \`"src/EteruFlipbook.js"\`。
+4. 打包 native 应用时，确认两个资源文件都进入了 \`res/\`。
+
+然后让播放器加载并注册资源：
+
+\`\`\`js
+cc.EteruFlipbook.load({}, function (error, fx) {
+    if (error) { cc.log(error); return; }
+    fx.setPosition(cc.winSize.width / 2, cc.winSize.height / 2);
+    layer.addChild(fx);
+});
+\`\`\`
+
+默认路径是 \`res/Cocos/effect.plist\` 和 \`res/atlas.png\`，对应
+Cocos2d-JS 3.16 native 模板的 \`res/\` 约定。如果你的项目设置了
+\`cc.loader.resPath\`，不要重复 \`res/\` 前缀，按相对于 resPath 的路径传入：
+
+\`\`\`js
+cc.EteruFlipbook.load({
+    plist: "Cocos/effect.plist",
+    atlas: "atlas.png"
+}, callback);
+\`\`\`
+
+## 已经使用 preload 的项目
+
+把 \`"res/atlas.png"\` 和 \`"res/Cocos/effect.plist"\` 加入 \`g_resources\`。
+预加载完成后：
+
+\`\`\`js
+cc.spriteFrameCache.addSpriteFrames("res/Cocos/effect.plist", "res/atlas.png");
+var fx = new cc.EteruFlipbook();
+layer.addChild(fx);
+\`\`\`
+
+驱动同时兼容 Web 的 \`cc.spriteFrameCache\` 和 JSB 的
+\`cc.SpriteFrameCache\` 方法名。
+
+## 播放控制
+
+\`fx.play()\`、\`fx.pause()\`、\`fx.restart()\`、\`fx.seek(seconds)\`、
+\`fx.setSpeed(scale)\`、\`fx.setLoop(boolean)\`、\`fx.getTime()\`、
+\`fx.getFrameIndex()\`、\`fx.getFrameCount()\` 和 \`fx.isPlaying()\` 都可用。
+\`fx.sprite\` 是内部的 \`cc.Sprite\` 子节点，可以继续修改位置、缩放或透明度。
+每个节点维护自己的时钟，多个实例可以独立播放。特效结束后调用
+\`fx.removeFromParent()\`。
+
+默认片段时长 ${duration} 秒，共 ${spec.frames} 帧，${spec.loop?'循环播放':'单次播放，结束后停在最后一帧'}。
+这个 SpriteFrame 驱动按时间逐帧切换，不做相邻帧的混合或插值。
+
+## 纹理与烘焙视角
+
+- 保持 \`atlas.png\` 的原始分辨率 ${spec.columns*spec.size} × ${spec.rows*spec.size} px，并保持
+  straight alpha 不变。Cocos2d-JS 3.16 的 WebGL 加载会自动预乘 alpha，
+  不要预先处理 PNG。
+- plist 只暴露每个 ${spec.size} × ${spec.size} px 图块内侧的 ${side} × ${side} px。
+  四周 ${spec.pad} px 的 gutter 仍保留在图集中，用于避免线性过滤时采样到相邻帧；
+  不要裁剪图集，也不要绕过 plist 自己切图。
+- 全部 ${spec.frames} 帧从左上角开始，按从左到右、从上到下排列。
+  镜头、灯光、风、几何和运动已经烘焙成这张 2D 序列图，不会还原原项目的
+  实时 3D 模拟。
+`
   return [
     {name:'Cocos/effect.plist',data:spriteSheetPlist(spec,names)},
     {name:'Cocos/EteruFlipbook.js',data:player(spec,names)},
-    {name:'Cocos/README.md',data:readme}
+    {name:'Cocos/README.md',data:readme},
+    {name:'Cocos/README.zh-CN.md',data:readmeZh}
   ]
 }

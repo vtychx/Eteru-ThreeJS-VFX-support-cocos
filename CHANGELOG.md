@@ -6,6 +6,7 @@ All notable changes to **Eteru-ThreeJS-VFX** are documented in this file.
 
 - Add the **Cocos2d-JS 3.16 · SpriteFrame** engine target. Its ZIP contains the RGBA atlas, an XML SpriteFrame plist using the inner tile rectangles, and a `cc.Node` driver with load, seek, loop, pause and speed controls. It targets Cocos2d-JS 3.x (not Cocos Creator) and works with the WebGL and Canvas renderers.
 - Include the Cocos files in **All engines** and list it in the editor, API and MCP engine targets.
+- Add a Chinese Cocos2d-JS 3.16 guide at `README.zh-CN.md`, and include `Cocos/README.zh-CN.md` in every Cocos export.
 
 ## [2026.12.14] - 2026-12-21 · 16 languages
 

@@ -287,6 +287,8 @@ cc.game.run();
 
 The defaults use the `res/` prefix from the Cocos2d-JS 3.16 native and generic web templates, where `cc.loader.resPath` stays empty. If your project sets a resource root, pass `plist` and `atlas` options relative to it instead. Native iOS, Android and desktop builds use the same JavaScript driver; include the files in the packaged `res/` directory. The driver accepts both the web `cc.spriteFrameCache` aliases and the JSB `cc.SpriteFrameCache` method names. If you preload with `cc.LoaderScene.preload`, add `"res/atlas.png"` and `"res/Cocos/effect.plist"` to `g_resources`, call `cc.spriteFrameCache.addSpriteFrames("res/Cocos/effect.plist", "res/atlas.png")`, then use `new cc.EteruFlipbook()`. The node exposes `play()`, `pause()`, `restart()`, `seek(seconds)`, `setSpeed(scale)` and `setLoop(boolean)`. The plist names only the inner pixels of each tile, excluding the extruded gutter. This SpriteFrame path steps frames; use a shader target if you need temporal frame interpolation.
 
+Read the [Chinese Cocos2d-JS guide](../README.zh-CN.md) for the native-focused walkthrough and test checklist.
+
 ## Build and extend
 
 | Command | What it checks or produces |

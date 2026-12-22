@@ -124,6 +124,8 @@ test('Cocos export uses inner tile rects and keeps the 2 px gutter out of Sprite
   }
   assert.match(entries['Cocos/EteruFlipbook.js'],/new cc\.Sprite/)
   assert.match(entries['Cocos/README.md'],/Cocos2d-JS 3\.16/)
+  assert.match(entries['Cocos/README.zh-CN.md'],/Cocos2d-JS 3\.16 中文说明/)
+  assert.match(entries['Cocos/README.zh-CN.md'],/res\/Cocos\/effect\.plist/)
   assert.deepEqual(JSON.parse(entries['effect.json']).targets,['cocos'])
 })
 

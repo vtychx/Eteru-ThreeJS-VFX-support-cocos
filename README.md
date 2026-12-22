@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="README.zh-CN.md"><strong>简体中文 · Cocos2d-JS 3.16 导出说明</strong></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/SunneV/Eteru-ThreeJS-VFX/releases/latest"><img src="https://img.shields.io/github/v/release/SunneV/Eteru-ThreeJS-VFX?label=Release&amp;labelColor=202B38&amp;color=21776F" alt="Latest release"></a>
   <a href="https://github.com/SunneV/Eteru-ThreeJS-VFX/releases"><img src="https://img.shields.io/github/downloads/SunneV/Eteru-ThreeJS-VFX/total?label=Downloads&amp;labelColor=202B38&amp;color=6356A4" alt="Total downloads of release assets"></a>
   <a href="https://github.com/SunneV/Eteru-ThreeJS-VFX/stargazers"><img src="https://img.shields.io/github/stars/SunneV/Eteru-ThreeJS-VFX?style=flat&amp;label=Stars&amp;logo=github&amp;logoColor=white&amp;labelColor=202B38&amp;color=E2AB4C" alt="GitHub stars · View stargazers"></a>
